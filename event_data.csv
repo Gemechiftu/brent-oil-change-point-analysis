@@ -1,0 +1,10 @@
+events = pd.read_csv("event_data.csv", parse_dates=["Date"])
+for i, row in events.iterrows():
+    plt.axvline(row["Date"], color="green", alpha=0.5, linestyle=":")
+    plt.text(row["Date"], 0.02, row["Event"], rotation=90, verticalalignment="bottom", fontsize=8)
+
+plt.plot(df.index, df["log_return"], label="Log Returns")
+plt.axvline(change_date, color="red", linestyle="--", label="Estimated Change Point")
+plt.legend()
+plt.title("Event Overlay and Estimated Change Point")
+plt.show()

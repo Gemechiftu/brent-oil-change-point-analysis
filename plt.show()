@@ -1,0 +1,8 @@
+plt.savefig("change_point_plot.png", dpi=300)
+plt.figure(figsize=(12, 6))
+plt.plot(log_returns)
+plt.axvline(change_point_index, color='red', linestyle='--', label='Change Point')
+plt.title("Brent Oil Log Returns with Change Point")
+plt.legend()
+plt.savefig("change_point_plot.png", dpi=300)
+plt.show()
